@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Nueva solicitud{% endblock %}
+{% block topbar_title %}Nueva solicitud{% endblock %}
+{% block content %}
+<h1>Crear solicitud</h1>
+<p class="subtitle">Registra una nueva solicitud de material, vacaciones, reembolso u otro flujo interno.</p>
+
+<form method="post" class="form-card">
+    <div class="form-grid">
+        <div>
+            <label for="titulo">Título *</label>
+            <input type="text" id="titulo" name="titulo" required placeholder="Ej: Solicitud de laptop para nuevo ingreso">
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe el contexto, fechas, justificación..."></textarea>
+        </div>
+        <div>
+            <label for="material">Material (si aplica)</label>
+            <input type="text" id="material" name="material" placeholder="Ej: Laptop, mouse, silla ergonómica">
+
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" name="cantidad" min="1">
+
+            <label for="area_id">Área responsable *</label>
+            <select id="area_id" name="area_id" required>
+                <option value="">Selecciona un área</option>
+                {% for a in areas %}
+                    <option value="{{ a.id }}">{{ a.nombre }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="flow_type_id">Tipo de flujo</label>
+            <select id="flow_type_id" name="flow_type_id">
+                <option value="">N/A</option>
+                {% for f in flow_types %}
+                    <option value="{{ f.id }}">{{ f.nombre }} ({{ f.area.nombre }})</option>
+                {% endfor %}
+            </select>
+
+            <label for="aprobador_id">Aprobador</label>
+            <select id="aprobador_id" name="aprobador_id">
+                <option value="">Asignar después</option>
+                {% for u in aprobadores %}
+                    <option value="{{ u.id }}">{{ u.nombre }} — {{ u.area.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Crear solicitud</button>
+        <a href="{{ url_for('list_requests') }}" class="btn-ghost">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

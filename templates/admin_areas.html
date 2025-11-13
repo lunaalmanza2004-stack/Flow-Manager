@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Áreas{% endblock %}
+{% block content %}
+<h1>Áreas de trabajo</h1>
+<p class="subtitle">Áreas cargadas en el sistema de demo.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for a in areas %}
+        <tr>
+            <td>{{ a.nombre }}</td>
+            <td>{{ a.descripcion }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Detalle solicitud{% endblock %}
+{% block topbar_title %}Detalle solicitud{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Solicitud #{{ solicitud.id }}</h1>
+        <p class="subtitle">{{ solicitud.titulo }}</p>
+    </div>
+</div>
+
+<div class="status-bar">
+    <div class="status-step {% if solicitud.estado in ['PENDIENTE','APROBADA','RECHAZADA','ENTREGADA'] %}active{% endif %}">
+        <span class="status-dot"></span>
+        <span class="status-label">Creada</span>
+    </div>
+    <div class="status-step {% if solicitud.estado in ['APROBADA','RECHAZADA','ENTREGADA'] %}active{% endif %}">
+        <span class="status-dot"></span>
+        <span class="status-label">Revisada</span>
+    </div>
+    <div class="status-step {% if solicitud.estado == 'ENTREGADA' %}active{% endif %}">
+        <span class="status-dot"></span>
+        <span class="status-label">Completada</span>
+    </div>
+</div>
+
+<div class="grid two-columns">
+    <div class="card">
+        <h3>Información general</h3>
+        <p><strong>Estado:</strong> <span class="badge badge-{{ solicitud.estado|lower }}">{{ solicitud.estado }}</span></p>
+        <p><strong>Área:</strong> {{ solicitud.area.nombre }}</p>
+        <p><strong>Tipo de flujo:</strong> {{ solicitud.flow_type.nombre if solicitud.flow_type else "N/A" }}</p>
+        <p><strong>Solicitante:</strong> {{ solicitud.solicitante.nombre }} ({{ solicitud.solicitante.area.nombre }})</p>
+        <p><strong>Aprobador:</strong> {{ solicitud.aprobador.nombre if solicitud.aprobador else "No asignado" }}</p>
+        <p><strong>Creado:</strong> {{ solicitud.creado_en.strftime('%d/%m/%Y %H:%M') }}</p>
+        <p><strong>Actualizado:</strong> {{ solicitud.actualizado_en.strftime('%d/%m/%Y %H:%M') }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Detalle</h3>
+        <p><strong>Material:</strong> {{ solicitud.material or "N/A" }}</p>
+        <p><strong>Cantidad:</strong> {{ solicitud.cantidad or "N/A" }}</p>
+
+        <h4>Descripción</h4>
+        <p>{{ solicitud.descripcion or "Sin descripción." }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Acciones</h3>
+    <div class="actions-bar">
+        <a href="{{ url_for('list_requests') }}" class="btn-ghost">Volver al listado</a>
+
+        {% if user.rol in ['aprobador', 'admin'] and solicitud.estado == 'PENDIENTE' %}
+            <form method="post" action="{{ url_for('approve_request', request_id=solicitud.id) }}">
+                <button type="submit" class="btn-primary">Aprobar</button>
+            </form>
+            <form method="post" action="{{ url_for('reject_request', request_id=solicitud.id) }}">
+                <button type="submit" class="btn-ghost danger">Rechazar</button>
+            </form>
+        {% endif %}
+
+        {% if user.rol in ['almacen', 'admin'] and solicitud.estado == 'APROBADA' %}
+            <form method="post" action="{{ url_for('deliver_request', request_id=solicitud.id) }}">
+                <button type="submit" class="btn-primary">Registrar entrega</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

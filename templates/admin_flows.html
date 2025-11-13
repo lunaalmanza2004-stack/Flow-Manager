@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Flujos{% endblock %}
+{% block content %}
+<h1>Tipos de flujo</h1>
+<p class="subtitle">Tipos de flujo de ejemplo para solicitudes.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Área</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for f in flows %}
+        <tr>
+            <td>{{ f.nombre }}</td>
+            <td>{{ f.area.nombre if f.area else "N/A" }}</td>
+            <td>{{ f.descripcion }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

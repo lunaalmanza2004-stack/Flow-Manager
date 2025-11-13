@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Acceso{% endblock %}
+{% block topbar_title %}Bienvenido{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>FlowManager</h1>
+        <p class="subtitle">Automatiza tus procesos internos con un solo lugar para solicitudes, aprobaciones y entregas.</p>
+        <form method="post">
+            <label for="email">Correo corporativo</label>
+            <input type="email" id="email" name="email" required placeholder="usuario@empresa.com">
+
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+
+            <button type="submit" class="btn-primary full">Entrar</button>
+        </form>
+
+        <div class="demo-box">
+            <p><strong>Usuarios demo:</strong></p>
+            <div class="demo-grid">
+                <div>
+                    <strong>Admin</strong><br>
+                    admin@demo.com / admin123
+                </div>
+                <div>
+                    <strong>Solicitante</strong><br>
+                    juan@demo.com / juan123
+                </div>
+                <div>
+                    <strong>Aprobador</strong><br>
+                    ana@demo.com / ana123
+                </div>
+                <div>
+                    <strong>Almacén</strong><br>
+                    carlos@demo.com / carlos123
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

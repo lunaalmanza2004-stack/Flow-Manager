@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Hola, {{ user.nombre }}</h1>
+        <p class="subtitle">Resumen general de tus flujos y solicitudes.</p>
+    </div>
+</div>
+
+<div class="grid stats-grid">
+    <div class="card stat-card">
+        <div class="stat-label">Total solicitudes</div>
+        <div class="stat-value">{{ total }}</div>
+        <div class="stat-pill">Todas las áreas</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-value">{{ pendientes }}</div>
+        <div class="stat-pill pill-warning">En espera de acción</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Aprobadas</div>
+        <div class="stat-value">{{ aprobadas }}</div>
+        <div class="stat-pill pill-success">Listas para entrega</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Rechazadas</div>
+        <div class="stat-value">{{ rechazadas }}</div>
+        <div class="stat-pill pill-danger">Revisar motivos</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Entregadas</div>
+        <div class="stat-value">{{ entregadas }}</div>
+        <div class="stat-pill pill-info">Flujos completados</div>
+    </div>
+</div>
+
+<div class="grid two-columns">
+    <div class="card">
+        <div class="card-header">
+            <h2>Últimas solicitudes</h2>
+            <a href="{{ url_for('list_requests') }}" class="link-small">Ver todas</a>
+        </div>
+        <table class="table compact">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Estado</th>
+                    <th>Creado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for s in mis_solicitudes %}
+                <tr>
+                    <td>#{{ s.id }}</td>
+                    <td>{{ s.titulo }}</td>
+                    <td><span class="badge badge-{{ s.estado|lower }}">{{ s.estado }}</span></td>
+                    <td>{{ s.creado_en.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td><a href="{{ url_for('request_detail', request_id=s.id) }}" class="link-small">Ver</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No hay solicitudes recientes.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Cómo funciona el flujo</h2>
+        <div class="timeline">
+            <div class="timeline-step">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-body">
+                    <h3>Solicitud</h3>
+                    <p>Un colaborador crea una solicitud para material, vacaciones, accesos u otro flujo interno.</p>
+                </div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-icon">2</div>
+                <div class="timeline-body">
+                    <h3>Aprobación</h3>
+                    <p>El aprobador recibe un correo y revisa la solicitud para aprobarla o rechazarla.</p>
+                </div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-icon">3</div>
+                <div class="timeline-body">
+                    <h3>Entrega / Cierre</h3>
+                    <p>Almacén u otra área ejecutora registra la entrega y el flujo se marca como completado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

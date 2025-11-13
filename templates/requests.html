@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Solicitudes{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Solicitudes</h1>
+        <p class="subtitle">Listado de solicitudes según tu rol.</p>
+    </div>
+    <a href="{{ url_for('new_request') }}" class="btn-primary">+ Nueva solicitud</a>
+</div>
+
+<form method="get" class="filter-bar">
+    <label>Estado:
+        <select name="estado" onchange="this.form.submit()">
+            <option value="">Todos</option>
+            <option value="PENDIENTE" {% if request.args.get('estado') == 'PENDIENTE' %}selected{% endif %}>Pendiente</option>
+            <option value="APROBADA" {% if request.args.get('estado') == 'APROBADA' %}selected{% endif %}>Aprobada</option>
+            <option value="RECHAZADA" {% if request.args.get('estado') == 'RECHAZADA' %}selected{% endif %}>Rechazada</option>
+            <option value="ENTREGADA" {% if request.args.get('estado') == 'ENTREGADA' %}selected{% endif %}>Entregada</option>
+        </select>
+    </label>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Solicitante</th>
+            <th>Área</th>
+            <th>Estado</th>
+            <th>Creado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for s in solicitudes %}
+        <tr>
+            <td>#{{ s.id }}</td>
+            <td>{{ s.titulo }}</td>
+            <td>{{ s.solicitante.nombre }}</td>
+            <td>{{ s.area.nombre }}</td>
+            <td><span class="badge badge-{{ s.estado|lower }}">{{ s.estado }}</span></td>
+            <td>{{ s.creado_en.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td><a href="{{ url_for('request_detail', request_id=s.id) }}">Ver</a></td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="7" class="text-center">No se encontraron solicitudes.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
